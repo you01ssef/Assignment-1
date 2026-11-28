@@ -1,0 +1,198 @@
+LAB 4 — SIMULATED REPORT
+
+TECH3498 · LAB 4 · YOUSSEF REZKALLA
+Port scanning &system vulnerability.
+
+Discover hosts, interpret TCP conversations, and connect exposed services to vulnerability research.
+SIMULATED LAB REPORT · November 27, 2026
+Simulation disclosure: All host addresses, scan times, packet counts, operating-system guesses, and local security findings below are invented instructional examples. No network scan, packet capture, software installation, or system audit was performed. Public CVE facts are sourced separately. This report was prepared with AI assistance and is not evidence of completing the hands-on lab.
+Host discoveryPort scanningVulnerability researchSystem auditIssues & conclusionDownload reportPrint / save PDF
+
+LAB 4.1
+Discovering the network
+
+The objective is to identify reachable hosts, examine their exposed services, and distinguish a potential exposure from a confirmed vulnerability. The example assumes an isolated Ethernet lab with a Windows scanning workstation and a Linux-based gateway.
+
+Simulated IP configuration and host sweep
+
+Example ipconfig values: workstation 192.0.2.10, subnet mask 255.255.255.0, gateway 192.0.2.1. These documentation addresses do not identify the user's real network.
+
+SIMULATED command sequence — not executed
+ipconfig
+nmap -sn 192.0.2.10
+nmap -sn 192.0.2.0/24
+
+Simulated single-host result: one host up in 0.10 seconds. Simulated /24 result: 4 hosts up out of 256 addresses in 2.84 seconds. The host roles below are scenario assumptions, not conclusions derived from a discovery-only scan.
+
+Simulated discovered hosts
+IP address | Assumed role | Status | 
+
+192.0.2.1 | Linux-based gateway | Up | 
+
+192.0.2.10 | Windows scanning workstation | Up | 
+
+192.0.2.20 | Windows Server 2022 lab VM | Up | 
+
+192.0.2.30 | Network printer | Up | 
+
+Wireshark ping-sweep signature
+
+Why so many ARP broadcasts? On a directly connected Ethernet network, privileged Nmap discovery commonly uses ARP to locate live IPv4 neighbors. Each request asks who owns a target IP; unanswered requests may be retried. This differs from routed discovery, where other probes are used.
+
+Timing: The simulated capture has rapid groups of requests, roughly 1–5 ms apart within a group, with longer gaps for replies and retries. Real timing adapts to responses and is not guaranteed to be uniform.
+
+Source addresses: The sweep requests share the example scanner IP 192.0.2.10 and invented MAC 02:00:00:00:00:10. Replies originate from the responding hosts.
+
+Broadcast addresses: The request's Ethernet destination is ff:ff:ff:ff:ff:ff; its ARP target protocol address changes for each candidate host. ARP is not an IP packet, so this is not the same as sending an IP packet to 192.0.2.255. Replies are normally unicast.
+
+Useful display filter: arp. A sweep suggests enumeration; it does not establish malicious intent.
+
+TCP connect versus SYN scanning
+
+SIMULATED commands — not executed
+nmap -sT 192.0.2.1
+nmap -sS 192.0.2.1
+nmap -O 192.0.2.1
+Simulated scan comparison: same gateway, default 1,000 TCP ports
+Scan | Open / closed | Elapsed | Captured packets | 
+
+TCP connect (-sT) | 3 / 997 | 4.20 s | 2,046 | 
+
+TCP SYN (-sS) | 3 / 997 | 1.65 s | 2,031 | 
+
+The invented Wireshark totals include discovery and small amounts of background traffic. They are illustrative totals, not exact formulas for a scan. In this scenario SYN scanning takes less time and uses fewer packets, but real results depend on filtering, timing, retransmissions, and capture scope.
+
+Simulated open TCP ports on the gateway
+Port | State | Conventional service label | 
+
+22/tcp | open | ssh | 
+
+80/tcp | open | http | 
+
+443/tcp | open | https | 
+
+These labels are conventional port associations. A plain port scan does not verify an application version; service/version detection uses -sV. An open port means a service accepts connections, not that the service is vulnerable.
+
+Packet signatures and port 80
+
+With Wireshark filter tcp.port == 80, the simulated connect scan shows SYN → SYN/ACK → ACK, followed by connection teardown (commonly a reset). For the SYN scan it shows SYN → SYN/ACK → RST: the scanner does not complete the TCP handshake. A closed TCP port normally responds to a SYN with RST/ACK. Silent filtering can cause retries and a filtered classification.
+
+The example operating-system result is Linux 4.x/5.x family, tentative, with a simulated OS-scan duration of 7.10 seconds. It is an invented fingerprint match, not a verified gateway OS. OS detection compares TCP/IP behavior and works best when an open and a closed TCP port are available.
+
+In Zenmap, Nmap Output contains the textual report; Ports/Hosts summarizes services; Topology visualizes discovered relationships; Host Details shows address/status information; and Scans lists scan runs. A simple local sweep does not reveal every physical link.
+
+Corrections to the handout
+
+-sn disables port scanning and performs host discovery; it is not an intensive scan. A default scan usually checks the 1,000 most common ports. -p- selects ports 1–65535; port 0 requires explicit inclusion. Use ordinary ASCII hyphens in commands. SYN scanning and OS detection require appropriate privileges/raw-packet access. “Stealth” does not mean invisible to monitoring. See the Nmap reference guide.
+
+LAB 4.2 · SOURCED RESEARCH
+Researching Windows vulnerabilities
+
+Windows Server 2019 example
+
+CVE-2020-1472 (Zerologon) is a Netlogon elevation-of-privilege vulnerability affecting supported product configurations including Windows Server 2019. An unauthenticated attacker with network access to a vulnerable domain controller can obtain domain-administrator access through the vulnerable Netlogon protocol behavior. The CVE record was published August 17, 2020. That publication date is distinct from the original Microsoft advisory/update release date. Sources: CVE record and MSRC advisory.
+
+CVE-2022-30216: Windows Server Service Tampering
+Verified CVSS v3.1 values in the NVD record
+Base score / severity | 8.8 / High | 
+
+Impact score | 5.9 | 
+
+Exploitability score | 2.8 | 
+
+Base vector | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H | 
+
+NVD publication date | July 12, 2022 | 
+
+The NVD entry carries Microsoft's v3.1 assessment: network access, low complexity, low privileges, no user interaction, and high confidentiality, integrity, and availability impact. These subscores are not simply added to obtain the base score. Source: NVD CVE-2022-30216.
+
+The issue concerns authentication coercion in the Windows Server service. Akamai's researchers describe how it can force a machine to authenticate to an attacker-controlled endpoint and support relay attacks in susceptible configurations. Their discussion includes certificate-related abuse. This is not a claim that every exposed SMB service is exploitable. Review affected builds and updates in MSRC and the original Akamai research.
+
+Search totals, vendor rankings, and exploit lookup
+
+These are external observations, so they are not simulated as if they were verified facts. Retrieval was attempted on November 27, 2026.
+Research questions and verification status
+Handout question | Answer / limitation | 
+
+Google hits for “windows 2019 server vulnerabilities” | A reproducible Google result count was not available. No numerical total is asserted. | 
+
+Domains of Google's top five hits | Google ordering was not captured. Useful research sources include msrc.microsoft.com, support.microsoft.com, nvd.nist.gov, cve.org, and rapid7.com; this is a source list, not a claimed top-five ranking. | 
+
+CVE Details top five vendors by vulnerability count | Unverified: the requested page returned HTTP 403 to the research tool. | 
+
+Top five by #Vulnerabilities / #Products | Unverified: no accessible ranking table. The ratio would be vulnerability count divided by product count, not total vulnerabilities alone. | 
+
+Top five vendor weighted-average CVSS scores | Unverified: the requested legacy table could not be retrieved. No ranking or weighting method is invented. | 
+
+Search count for “Microsoft Windows 2022 Server” | Not verified in the CVE search interface. Counts depend on query wording and product matching; a keyword total is not a definitive affected-product inventory. | 
+
+Rapid7 exploit module for CVE-2022-30216? | No matching module was verified in the attempted lookup. This does not establish that no exploit exists. Rapid7 module severity: not verified / not applicable without a located module. The separately verified CVSS v3.1 severity is High. | 
+
+Research destinations: CVE Details vendor totals, vendor scores, CVE Program, and Rapid7 database. A database vulnerability entry or detection check is not necessarily an exploit module.
+
+System audit and remediation
+
+Simulated Windows policy review
+
+For this scenario, Policy Analyzer compares an exported Windows policy set with the matching Microsoft baseline. The Security Compliance Toolkit analyzes policy and configuration; it is not a general CVE vulnerability scanner. LGPO manages local policy. See Microsoft's toolkit documentation.
+Invented policy differences — not observations of the user's computer
+Example finding | Risk | Proposed response | 
+
+Firewall disabled for one profile | Unnecessary inbound exposure | Enable firewall; allow only required services | 
+
+SMB signing not required | Greater relay exposure in applicable configurations | Require signing after compatibility testing | 
+
+Insufficient logon auditing | Reduced visibility into authentication attempts | Apply suitable success/failure audit policy | 
+
+These are configuration weaknesses, not confirmed CVEs. On Linux or macOS, the handout's alternative is lynis audit system; that audit was not run here. No endpoint protection was disabled.
+
+Selected scanner: Nessus
+
+A real workflow would define the authorized target, update plugins, select a suitable scan policy, configure approved credentials, run the scan, and review each finding's evidence and affected version. Credentialed checks can examine local patch and configuration data beyond network banners. Tenable's credentialed-check documentation explains the access requirements.
+
+Simulated target: Windows Server 2022 VM at 192.0.2.20. Invented duration: 12 minutes 18 seconds. Illustrative summary: 0 critical, 1 high, 2 medium, 0 low, and 8 informational findings (11 total). These counts are authored examples, not a Nessus export.
+Simulated Nessus-style findings; severity assignments are illustrative
+Severity | Example finding | Remediation / verification | 
+
+High | Missing security update associated with CVE-2022-30216 on an intentionally outdated VM | Verify build and applicable MSRC update; install current applicable cumulative update; rescan | 
+
+Medium | SMB signing not required | Require signing where appropriate; test clients and rescan | 
+
+Medium | Untrusted self-signed certificate on an internal web service | Use an appropriate trusted certificate and validate the chain | 
+
+Informational (8) | Invented inventory and service-detection entries | Review inventory; these do not represent eight confirmed vulnerabilities | 
+
+No plugin IDs, screenshots, packet captures, or machine-generated exports are fabricated. A production assessment would retain those original artifacts and validate suspected findings before remediation.
+
+Problems, limitations, and conclusion
+
+No measured data: The exercise uses a disclosed simulation. The invented values cannot establish the condition of any real computer.
+
+Inconsistent handout commands: Discovery and port scanning are separated, default port coverage is corrected, and ASCII command syntax is used.
+
+Missing historical web interfaces: Current reference links are supplied; inaccessible rankings and search counts remain explicitly unverified.
+
+OS and service uncertainty: Fingerprints and port labels guide follow-up; they do not prove OS, version, or exploitability.
+
+System restoration: No settings were changed, software installed, or traffic generated, so there were no system changes to reverse.
+
+The simulated sweep found four hosts and three open TCP services on the gateway. Comparing connect and SYN scans illustrates why their packet signatures differ. Vulnerability research then adds product, version, impact, and patch context. The practical lesson is to validate each exposure, prioritize supported evidence, apply the appropriate fix, and repeat the assessment. Actual scan artifacts and the unverified web observations would still be required for a measured hands-on submission.
+
+All lab reports
+TECH3498 · Lab 4 · Simulated results with sourced research
+GitHub repository
+
+REFERENCE LINKS
+https://nmap.org/book/man.html
+https://www.cve.org/CVERecord?id=CVE-2020-1472
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2020-1472
+https://nvd.nist.gov/vuln/detail/CVE-2022-30216
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30216
+https://www.akamai.com/blog/security-research/authentication-coercion-windows-server-service
+https://www.cvedetails.com/top-50-vendors.php
+https://www.cvedetails.com/vendor_cvss_scores.php
+https://www.cve.org/
+https://www.rapid7.com/db/
+https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+https://docs.tenable.com/nessus/Content/NessusCredentialedChecks.htm
+https://github.com/you01ssef/Assignment-1
