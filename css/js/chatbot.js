@@ -1,6 +1,154 @@
 import { mathAnswer } from "./math.js";
 const knowledge = [
   {
+    "id": "lab1",
+    "keywords": [
+      "lab 1",
+      "identity and security",
+      "network basics",
+      "ipconfig",
+      "traceroute"
+    ],
+    "text": "Lab 1 covers IP configuration, ping, traceroute, and ARP. Its observation fields are blank for a student to complete with actual measurements; it is not a completed measured report.",
+    "detail": "Open the report, enter your own network observations, then print or save a PDF. Do not treat the blank fields as measured results.",
+    "page": "lab1-identity-security.html"
+  },
+  {
+    "id": "lab2",
+    "keywords": [
+      "lab 2",
+      "name resolution",
+      "localhost",
+      "hosts file",
+      "dns cache"
+    ],
+    "text": "Lab 2 explains loopback addresses, local hosts-file mappings, ping, and the DNS cache. Its example results are simulated.",
+    "detail": "A hosts-file entry maps a name locally. The report explains how local mappings and cached name-resolution results affect a lookup; its observations are teaching examples.",
+    "page": "lab2-name-resolution.html"
+  },
+  {
+    "id": "lab3",
+    "keywords": [
+      "lab 3",
+      "transport",
+      "tcp",
+      "udp",
+      "icmp",
+      "secure file transfer",
+      "email security"
+    ],
+    "text": "Lab 3 follows packets through ARP, ICMP, UDP, and TCP, then discusses secure file transfers and email security. Its example observations are explicitly simulated.",
+    "detail": "TCP provides an ordered byte stream with retransmission; UDP sends datagrams without those transport guarantees. The report compares their behavior and labels simulated observations.",
+    "page": "lab3-network-transport.html"
+  },
+  {
+    "id": "lab4",
+    "keywords": [
+      "lab 4",
+      "port scanning",
+      "nmap",
+      "wireshark",
+      "vulnerability",
+      "vulnerabilities",
+      "system audit"
+    ],
+    "text": "Lab 4 covers Nmap discovery, TCP connect versus SYN scans, Windows vulnerability research, and system audits. Scan and audit results are simulated; public CVE facts have separate sources.",
+    "detail": "The fictional discovery finds four hosts and three open TCP services on its gateway. These are not observations of a real network. An open port alone does not establish a vulnerability.",
+    "page": "lab4-port-scanning.html"
+  },
+  {
+    "id": "lab5",
+    "keywords": [
+      "lab 5",
+      "password cracking",
+      "crack passwords",
+      "john the ripper",
+      "john",
+      "passwd des",
+      "passwd md5",
+      "dictionary attack",
+      "hybrid attack",
+      "brute force",
+      "wordlist"
+    ],
+    "text": "Lab 5 is a clearly labeled simulation of John the Ripper password auditing. It illustrates default guessing and wordlist rules using five fictional accounts: 4/5 DES recoveries, 3/5 MD5 recoveries, and 3/5 MD5 wordlist-plus-rules recoveries. No cracking was performed.",
+    "detail": "All accounts, times, and file counts are invented. The scenario assumes eight initial files and eleven after an interrupted DES run. DES and MD5 default trials stop at 30 minutes; the wordlist trial finishes at an invented 1 minute 18 seconds. These are not benchmarks. The report answers every handout question and includes a downloadable text version.",
+    "page": "lab5-password-cracking.html"
+  },
+  {
+    "id": "reports",
+    "keywords": [
+      "lab",
+      "labs",
+      "reports",
+      "report",
+      "coursework",
+      "assignments",
+      "lab reports"
+    ],
+    "text": "The Lab reports library links to Labs 1–5, the phishing detection study, and the DoS/DDoS study. Lab 1 has fields for actual measurements; Labs 2–5 include clearly labeled simulated observations. Ask for a lab number to open its report.",
+    "detail": "Choose Lab 5 for password cracking, Lab 4 for port scanning, Lab 3 for transport protocols, Lab 2 for name resolution, or Lab 1 for network basics. The research studies are listed separately.",
+    "page": "reports.html"
+  },
+  {
+    "id": "projects",
+    "keywords": [
+      "project",
+      "projects",
+      "repositories",
+      "github repo",
+      "portfolio projects"
+    ],
+    "text": "The Projects page lists Youssef’s public coursework repositories and links to his GitHub profile for the latest list. The site includes security labs, a phishing classification study, and a DoS/DDoS analysis.",
+    "detail": "The repository list is a dated snapshot, not a live GitHub feed. Use the GitHub profile link on the Projects page to check current repositories.",
+    "page": "projects.html"
+  },
+  {
+    "id": "phishing",
+    "keywords": [
+      "phishing",
+      "random forest",
+      "logistic regression",
+      "machine learning",
+      "research"
+    ],
+    "text": "The phishing study compares Logistic Regression and Random Forest on a historical website dataset. It includes evaluation results, charts, limitations, and an executed notebook. It does not certify that a live website is safe.",
+    "detail": "The study uses a grouped train/test split and reports precision, recall, F1, ROC-AUC, and errors. Open the study for the saved metrics and dataset provenance.",
+    "page": "phishing-study.html"
+  },
+  {
+    "id": "ddos",
+    "keywords": [
+      "ddos",
+      "dos",
+      "denial of service",
+      "availability",
+      "assignment 7"
+    ],
+    "text": "The DoS/DDoS study analyzes recorded CICIDS2017 traffic, with charts, classification results, and availability implications. It does not generate attack traffic.",
+    "detail": "The study separates observed dataset patterns from deployment claims. Its saved JSON records provenance, cleaning counts, split sizes, metrics, and summary statistics.",
+    "page": "ddos-study.html"
+  },
+  {
+    "id": "hashing",
+    "keywords": [
+      "password hashing",
+      "password hashes",
+      "hashing vs encryption",
+      "hashing and encryption",
+      "salt",
+      "salts",
+      "hash",
+      "hashes",
+      "hashed",
+      "hashing"
+    ],
+    "text": "Password hashing produces a verifier for checking guesses; encryption protects data that needs to be decrypted later. A salt makes precomputed password tables less reusable. Lab 5 explains candidate guessing with clearly simulated results.",
+    "detail": "A matching candidate is found by recomputing the target hash with the same salt and parameters. It is not obtained by decrypting the hash. The live notebook uses encryption for notes; the optional backend separately hashes login passwords.",
+    "page": "lab5-password-cracking.html"
+  }
+,
+  {
     id: "research-notebook",
     keywords: ["jupyter", "ipynb", "colab", "analysis notebook", "phishing notebook"],
     text: "The Research page links to the executed phishing analysis notebook on this website. Choose Run in Colab to execute it online, then Runtime → Run all. The notebook loads the Kaggle dataset automatically and compares Logistic Regression with Random Forest.",
@@ -11,7 +159,6 @@ const knowledge = [
     keywords: [
       "who is youssef",
       "about youssef",
-      "who are you",
       "bio",
       "introduce",
       "student",
@@ -191,9 +338,6 @@ const knowledge = [
       "encrypted",
       "encrypt",
       "aes",
-      "hashing",
-      "hashed",
-      "hash",
       "https",
       "tls",
     ],
@@ -237,7 +381,7 @@ const knowledge = [
   },
   {
     id: "notes",
-    keywords: ["notes", "note", "notebook", "security lab", "lab"],
+    keywords: ["notes", "note", "notebook", "security lab"],
     text: "Open the Security Lab and create a notebook with a name and passphrase. Save up to 50 short notes, then lock it. Return in the same browser and unlock it to see your notes. No server installation is needed. There is no recovery if you forget the passphrase or clear site data.",
     page: "security-lab.html",
   },
@@ -267,74 +411,74 @@ const knowledge = [
     page: "architecture.html",
   },
 ];
-const normalize = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+const normalize = (text) => text.toLowerCase().normalize("NFKC")
+  .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+  .replace(/\blab\s*0?([1-5])\b/g, "lab $1")
+  .replace(/\blab (one|two|three|four|five)\b/g, (_, n) => `lab ${["one","two","three","four","five"].indexOf(n)+1}`)
+  .replace(/\bauthentification\b/g, "authentication");
+const byId = (id) => knowledge.find((item) => item.id === id);
+const followups = {
+  sessions: "For example, refreshing the page clears the unlocked key. Unlock again in the same browser with the passphrase to read saved notes. The 15-minute window is a browser demo, not a server cookie.",
+  encryption: "Each save uses a fresh IV with AES-GCM. The browser stores ciphertext, a salt, and an IV; the unlocked key stays in memory. A compromised browser can still read an unlocked notebook.",
+  authentication: "Creating a notebook does not create a server account. Unlocking derives a key from the passphrase and attempts to decrypt that notebook. The optional backend has a separate login system.",
+  authorization: "For example, changing a note ID must not let Alice read Bob’s note. The optional backend checks note ownership in SQL; hiding a button in the browser is not an access control boundary.",
+  notes: "Create a notebook, save a practice note, and press Lock. Use the same name and passphrase in the same browser to return. Clearing browser data removes the saved notebook; there is no forgotten-passphrase recovery.",
+};
 export function answerQuestion(question, previousTopic = null) {
-  const math = mathAnswer(question.slice(0,400));
+  const input = String(question ?? "").slice(0, 400);
+  const normalized = normalize(input);
+  if (!normalized) return {text: "Ask about a lab number, Youssef’s portfolio, or a security concept. You can also try 15% of 240."};
+  const math = mathAnswer(input);
   if (math) return math;
-  const normalized = normalize(question.slice(0, 400));
-  if (/who are you|your name|what can you do|help me|^help$|persona|nova/.test(normalized)) return {text:"I’m Nova, your digital portfolio helper. I can guide you around Youssef’s website, explain security concepts, calculate simple math, and read my replies aloud. Try 15% of 240, sqrt(81), or ‘open the lab’. I use local rules and curated answers, not a generative AI service."};
-  if (/open the lab|take me to.*lab/.test(normalized)) return {text:"Let’s try the Security Lab! Create a browser notebook, save a note, then lock and unlock it. No installation needed.",page:"security-lab.html",id:"notes"};
+  if (/^(who are you|whats your name|what is your name|your name|what can you do|help|nova)$/.test(normalized))
+    return {text: "I’m Nova, the portfolio guide. I can find Labs 1–5, explain the site’s security, answer questions about Youssef, and calculate arithmetic. I use local rules and curated answers, not a generative AI service. Try ‘Lab 5’, ‘phishing study’, or ‘15% of 240’."};
   if (/^(hi|hello|hey|good morning|good evening)$/.test(normalized))
-    return {
-      text: "Hello! I’m Nova. I can help you explore Youssef’s portfolio, do simple math, or explain the Security Lab. Try “How are notes protected?” or “What career interests him?”",
-    };
+    return {text: "Hello! I’m Nova. Ask for Lab 5, browse the lab reports, explore Youssef’s projects, or try a calculation."};
   if (/^(thanks|thank you|thank you so much|great|cool)$/.test(normalized))
-    return {
-      text: "You’re welcome! You can ask another question about the portfolio or the security architecture.",
-    };
-  if (
-    /^(tell me more|more|explain more|how does it work|why|give me an example)$/.test(
-      normalized,
-    ) &&
-    previousTopic
-  ) {
-    const topic = knowledge.find((item) => item.id === previousTopic);
-    if (topic)
-      return {
-        ...topic,
-        text: `${topic.text}\n\nThe linked page has the full explanation and any demo associated with this topic.`,
-      };
+    return {text: "You’re welcome! Ask about another lab, project, or security concept."};
+  const topic = byId(previousTopic);
+  if (/^(tell me more|more|explain more|how does it work|why|give me an example|what were the results|show results|are (these|those|the results|they) real|is (it|this|that) real|where can i read (it|more)|open it|show me)$/.test(normalized)) {
+    if (topic) return {...topic, text: topic.detail || followups[topic.id] || `The ${topic.id} topic is covered on the linked page. I don’t have additional verified details beyond my previous answer.`};
+    return {text: "Which topic do you mean? Try ‘Lab 5’, ‘encryption’, or ‘phishing study’."};
   }
-  const ranked = knowledge
-    .map((item) => ({
-      ...item,
-      score: item.keywords.reduce((score, phrase) => {
-        const keyword = normalize(phrase);
-        return ` ${normalized} `.includes(` ${keyword} `)
-          ? score + keyword.split(" ").length * 3
-          : score;
-      }, 0),
-    }))
-    .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score);
-  if (!ranked.length)
-    return {
-      text: "I don’t have a reliable answer to that in this portfolio. I can help with Youssef’s background, IT interests, or the site’s security. Try “Explain the architecture”, “How are passwords stored?”, or “What are his hobbies?”",
-    };
-  const best = ranked[0];
-  // Explain both sides of a common comparison instead of picking just one keyword.
-  if (
-    normalized.includes("authentication") &&
-    /authori[sz]ation/.test(normalized)
-  ) {
-    return {
-      id: "authorization",
-      page: "architecture.html",
-      text: "Authentication verifies who you are (signing in with your password). Authorization checks what you can do (reading or deleting only your own notes). The optional backend enforces both. The live browser notebook demonstrates unlocking only; a hidden button alone is not authorization.",
-    };
+  const labNumbers = [...normalized.matchAll(/\blab ([1-5])\b/g)].map(m => m[1]);
+  if (new Set(labNumbers).size > 1) return {...byId('reports'),text: "You mentioned more than one lab. Open the reports library below, or ask for one lab number at a time."};
+  if (labNumbers.length) {
+    const lab = byId(`lab${labNumbers[0]}`);
+    return /\b(results|real|simulated|times|counts|files)\b/.test(normalized) ? {...lab,text: lab.detail} : lab;
   }
-  return best;
+  if (/\blab \d+\b/.test(normalized)) return {...byId('reports'),text: "I have reports for Labs 1–5. I can’t verify a report for that lab number. The library also lists the separate Assignment 7 DoS/DDoS study."};
+  if (normalized.includes("authentication") && /authori[sz]ation/.test(normalized))
+    return {id:"authorization",page:"architecture.html",text:"Authentication verifies who you are; authorization checks what you can do. The optional backend enforces both with password login and note ownership checks. The live browser notebook demonstrates unlocking only."};
+  if (/\b(security lab|encrypted notebook|open the lab)\b/.test(normalized)) return byId('notes');
+  const ranked = knowledge.map(item => {
+    const matches = item.keywords.map(normalize).filter(k => ` ${normalized} `.includes(` ${k} `));
+    // Prefer the most specific phrase; duplicate synonyms must not inflate a match.
+    const score = matches.length ? Math.max(...matches.map(k => k.split(" ").length * 4)) + Math.min(matches.length - 1, 2) : 0;
+    return {...item, score};
+  }).filter(item => item.score > 0).sort((a,b) => b.score - a.score);
+  if (!ranked.length) return {text:"I don’t have a reliable answer to that in this portfolio. Try a lab number, ‘phishing study’, ‘Youssef’s projects’, or ‘authentication vs authorization’. I can’t browse the web or check your computer."};
+  return ranked[0];
 }
 if (typeof document !== "undefined") {
+  if (!document.getElementById("chat-launcher")) {
+    const template = document.createElement("template");
+    template.innerHTML = "    <button\n      class=\"chat-launcher\"\n      id=\"chat-launcher\"\n      aria-expanded=\"false\"\n      aria-controls=\"chat-window\"\n    >\n      <span aria-hidden=\"true\">✳</span> Ask Nova\n    </button>\n    <section\n      id=\"chat-window\"\n      class=\"chat-window\"\n      aria-label=\"Nova · Portfolio helper\"\n      hidden\n    >\n      <div class=\"chat-header\">\n        <div>\n          <strong>Nova · Portfolio helper</strong\n          ><small>Labs 1–5 · Website guide · Math</small>\n        </div>\n        <button id=\"chat-reset\" aria-label=\"Clear conversation\">↺</button\n        ><button id=\"chat-close\" aria-label=\"Close assistant\">×</button>\n      </div>\n      <div class=\"chat-suggestions\">\n        <button data-question=\"Lab 5\">Lab 5</button\n        ><button data-question=\"Show lab reports\">\n          All labs</button\n        ><button data-question=\"15% of 240\">Try math</button>\n      </div>\n      <div\n        id=\"chat-messages\"\n        class=\"chat-messages\"\n        role=\"log\"\n        aria-live=\"polite\"\n        aria-relevant=\"additions\"\n      ></div>\n      <form id=\"chat-form\" class=\"chat-form\">\n        <label class=\"sr-only\" for=\"chat-input\">Your question</label\n        ><input\n          id=\"chat-input\"\n          maxlength=\"400\"\n          placeholder=\"Ask about the site or try 12 × 8…\"\n          autocomplete=\"off\"\n          required\n        /><button aria-label=\"Send question\">↑</button>\n      </form>\n      <p class=\"chat-footnote\">\n        Local helper, not generative AI. Voice availability depends on your browser.\n      </p>\n    </section>\n";
+    document.body.append(template.content.cloneNode(true));
+  }
   const $ = (id) => document.getElementById(id);
   const windowEl = $("chat-window"),
     launcher = $("chat-launcher"),
     messages = $("chat-messages");
+  // A non-modal panel: Escape closes it; Tab may continue to the page.
+  windowEl.setAttribute("role", "region");
+  const suggestions = document.querySelector(".chat-suggestions");
+  suggestions.replaceChildren();
+  for (const [question, label] of [["Lab 5", "Lab 5"], ["Show lab reports", "All labs"], ["What are Youssef’s projects?", "Projects"], ["15% of 240", "Try math"]]) {
+    const button = document.createElement("button");
+    button.type = "button"; button.dataset.question = question; button.textContent = label;
+    suggestions.append(button);
+  }
   let previousTopic = null;
   const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   function stopSpeech() { if(speechSupported) speechSynthesis.cancel(); document.querySelectorAll('.read-aloud').forEach(b=>{b.textContent='Read aloud';b.setAttribute('aria-pressed','false');}); }
@@ -344,8 +488,8 @@ if (typeof document !== "undefined") {
     item.textContent = text;
     if (page) {
       const link = document.createElement("a");
-      link.href = page;
-      link.textContent = "Explore this page →";
+      link.href = new URL(`../../${page}`, import.meta.url).href;
+      link.textContent = `Read ${page.replace(/\.html$/, "").replace(/-/g, " ")} →`;
       item.append(link);
     }
     if (!user) {
@@ -370,7 +514,7 @@ if (typeof document !== "undefined") {
     previousTopic = null;
     messages.replaceChildren();
     addMessage(
-      "Hi, I’m Nova ✳ Your digital portfolio helper. Ask about Youssef, explore the lab, or try “15% of 240”. Tap Read aloud on any reply to hear it. I use local rules, not a generative AI service.",
+      "Hi, I’m Nova ✳ Ask for Labs 1–5, explore Youssef’s projects, or try “15% of 240”. After a topic, ask “tell me more”. My answers use local rules and curated site content, not generative AI. Chats stay on this page; optional browser voices may use an online service.",
     );
   }
   function open(value) {
@@ -384,7 +528,9 @@ if (typeof document !== "undefined") {
     if (!value) return;
     addMessage(value, true);
     const answer = answerQuestion(value, previousTopic);
-    previousTopic = answer.id || previousTopic;
+    // Unknown questions clear stale context; social replies and math preserve it.
+    if (answer.id && answer.id !== "math") previousTopic = answer.id;
+    else if (!answer.id && !/^(hi|hello|hey|thanks|thank you|great|cool)[!.?]*$/i.test(value)) previousTopic = null;
     addMessage(answer.text, false, answer.page);
     $("chat-input").value = "";
     $("chat-input").focus();
