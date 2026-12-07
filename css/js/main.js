@@ -40,3 +40,10 @@ document.querySelector("#verify-2fa-btn")?.addEventListener("click", () => {
     document.querySelector("#otp-user-input").value = "";
   } else result.textContent = "That code does not match. Please try again.";
 });
+
+// Resolve relative to this script so nested pages keep correct module paths.
+import(new URL("chatbot.js", document.currentScript.src).href);
+
+document.querySelectorAll("[data-print-report]").forEach(button => {
+  button.addEventListener("click", () => window.print());
+});

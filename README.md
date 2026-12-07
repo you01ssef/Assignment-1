@@ -5,7 +5,7 @@
 ## Projects and lab reports
 
 - [Projects](https://you01ssef.github.io/Assignment-1/projects.html) lists the three public repositories visible on November 5, 2026, with a link to the GitHub profile for the latest list.
-- [Lab reports](https://you01ssef.github.io/Assignment-1/reports.html) links to Lab 1, the phishing detection report, and the DDoS study.
+- [Lab reports](https://you01ssef.github.io/Assignment-1/reports.html) links to Labs 1–5, the phishing detection report, and the DDoS study.
 - [Lab 1 Identity and Security](https://you01ssef.github.io/Assignment-1/lab1-identity-security.html) is a browser report for IP configuration, ping, traceroute, and ARP. Fields save in that browser only and can be printed or saved as a PDF. The [Markdown report outline](reports/lab1-identity-security.md) is also in this repository. Observed values are intentionally blank until a student performs the lab.
 
 ## Phishing analysis notebook
@@ -110,3 +110,9 @@ The optional Node server explicitly serves the added pages and project artifacts
 With Python 3.12, install `ddos-requirements.txt` and run `python ddos-analysis.py`. It downloads the public CSV to ignored `data/ddos-friday.csv`. Outputs: `ddos-results.json`, `ddos-volume.png`, `ddos-distributions.png`, and `ddos-confusion.png`. The JSON records checksum, versions, split sizes, cleaning counts, metrics and summary statistics. The static study page presents these saved results; rerunning with changed inputs requires updating its prose/tables too.
 
 No attack traffic is generated. The movie component is omitted at the project owner's request.
+
+## Lab 5 and Nova updates
+
+[Lab 5: Password cracking](https://you01ssef.github.io/Assignment-1/lab5-password-cracking.html) answers the supplied handout with explicitly simulated file counts, fictional credentials, recovery results, timing, and troubleshooting. No password cracking or local-account recovery was performed. A printable page and downloadable `lab5-report.txt` are linked from the reports library.
+
+Nova is available on pages using the shared navigation script. It recognizes Labs 1–5, report and project navigation, phishing/DDoS studies, and password-hashing questions, with curated follow-ups and explicit uncertainty. It remains a local rules-based helper, not an LLM. No API key, paid service, or chat upload is required. Conversation context stays in memory on the current page; clearing chat resets it. Speech synthesis remains optional and browser-dependent.

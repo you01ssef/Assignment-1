@@ -305,6 +305,10 @@ export async function createApp({
     "projects",
     "reports",
     "lab1-identity-security",
+    "lab2-name-resolution",
+    "lab3-network-transport",
+    "lab4-port-scanning",
+    "lab5-password-cracking",
     "threat-model",
     "architecture",
     "security-lab",
@@ -313,7 +317,7 @@ export async function createApp({
       page === "index" ? ["/", "/index.html"] : `/${page}.html`,
       (req, res) => res.sendFile(path.join(root, `${page}.html`)),
     );
-  for (const file of ["ddos-study.css", "ddos-analysis.py", "ddos-results.json", "ddos-requirements.txt", "ddos-volume.png", "ddos-distributions.png", "ddos-confusion.png"]) {
+  for (const file of ["lab3-report.txt", "lab4-report.txt", "lab5-report.txt", "ddos-study.css", "ddos-analysis.py", "ddos-results.json", "ddos-requirements.txt", "ddos-volume.png", "ddos-distributions.png", "ddos-confusion.png"]) {
     app.get(`/${file}`, (req, res) => res.sendFile(path.join(root, file)));
   }
   app.use("/css", express.static(path.join(root, "css"), { dotfiles: "deny" }));

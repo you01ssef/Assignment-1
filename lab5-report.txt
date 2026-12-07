@@ -1,0 +1,130 @@
+LAB 5: PASSWORD CRACKING
+Youssef Rezkalla · TECH3498 · December 7, 2026
+SIMULATED REPORT — NO REAL EXECUTION
+
+Password cracking & authentication.
+
+How offline password guessing works, why predictable passwords fail, and what a simulated audit can teach us.
+
+Simulation disclosure: This report was prepared with AI assistance. All accounts, passwords, file counts, recovery totals, and times below are invented instructional examples. John the Ripper was not installed or executed; the instructor's hash files were not supplied. No real account was accessed, password recovered, antivirus disabled, or computer configuration changed. This is not evidence of completing the hands-on exercise.
+
+Purpose and background
+
+The objective is to explain offline password auditing with John the Ripper and compare default guessing with a wordlist-and-rules approach. A username identifies an account; the password is the knowledge factor. Together they still form single-factor authentication. Authentication verifies identity, while authorization determines permitted actions.
+
+A password verifier stores a derived value, ideally with a unique salt and a deliberately expensive password-hashing function. A cracking tool generates candidates and compares their computed hashes with the target values, using the target's salt and parameters. A match identifies a working candidate; it does not reverse the hash function.
+
+Dictionary attack: tries candidates from a wordlist.
+
+Hybrid attack: applies transformations such as capitalization or added digits to dictionary words.
+
+Brute-force search: explores combinations within a defined character set and length range. Cost grows rapidly as that search space increases.
+
+Offline guessing does not pass through the website's login rate limiter. Protecting password verifiers and choosing suitable hashing parameters therefore matter alongside login controls.
+
+Simulated environment and file inventory
+
+Assumed environment: an isolated Windows lab VM with John the Ripper 1.9.0 jumbo, using C:\john190\run. This is a scenario choice, not a description of the author's computer. The two fictional inputs represent five DES-crypt and five MD5-crypt account entries. The filenames alone would not prove their actual hash formats; real input would need inspection.
+
+The handout's statement that John does not run on Windows is incorrect: Openwall provides Windows builds (https://www.openwall.com/john/). A command-line program can run on Windows without a graphical interface. On macOS, a compatible build uses terminal commands and typically the ./john executable path.
+
+ILLUSTRATIVE COMMANDS ONLY — NOT EXECUTED
+cd C:\john190\run
+dir pass*.*
+dir
+john passwd.des
+john --show passwd.des
+john passwd.md5
+john --show passwd.md5
+john --wordlist=password.lst --rules passwd.md5
+john --show passwd.md5
+
+Each trial assumes fresh, separate recovery state. In a real lab, use an isolated working copy or trial-specific session/pot settings so cached results do not contaminate the comparison. The report does not delete any files.
+
+Invented answers to the handout's directory questions
+
+Question | Simulated answer
+
+Can you find john190? | Yes, in the hypothetical C:\ directory.
+
+How many files match pass*.*? | 3: passwd.des, passwd.md5, and password.lst. Two are hash inputs; one is a candidate wordlist.
+
+How many files before the DES run? | 8 in this deliberately simplified fixture: john.exe, john.conf, password.lst, ascii.chr, digits.chr, alnum.chr, passwd.des, passwd.md5. This is not a real distribution inventory.
+
+How many after the interrupted DES run? | 11 in this scenario: the eight initial files plus john.pot, john.log, and john.rec.
+
+What changed and how was it reset? | The scenario adds recovered-hash data (john.pot), activity logging (john.log), and interrupted-session recovery state (john.rec). Each later trial assumes a return to the initial eight-file fixture. Real names, locations, and retention depend on the build, session options, and whether the run finishes.
+
+John's default invocation combines several modes; it is not a pure brute-force benchmark. --show displays recovered entries. See Openwall's usage examples (https://www.openwall.com/john/doc/EXAMPLES.shtml) for default mode order, wordlist rules, and pot-file behavior.
+
+Simulated password recovery results
+
+All values in this section are authored examples, not measurements. Each trial begins with the same five fictional account/password pairs in its corresponding hash format and no saved recoveries. The sample passwords below are intentionally weak teaching examples, not suggested passwords.
+
+Invented outcomes for the three requested trials
+
+Trial | Method | Recovered / total | Invented elapsed time and stopping point
+
+A · passwd.des | Default modes | 4 / 5 (80%) | 30 min; interrupted at the handout's optional limit. Fourth recovery at 2 min 12 s.
+
+B · passwd.md5 | Default modes | 3 / 5 (60%) | 30 min; interrupted at the same limit. Third recovery at 4 min 35 s.
+
+C · passwd.md5 | password.lst + rules | 3 / 5 (60%) | 1 min 18 s; the hypothetical wordlist-and-rules search completed.
+
+Fictional account information — not real credentials
+
+Invented user ID | Known scenario password | A · DES default | B · MD5 default | C · MD5 wordlist + rules
+
+demo_alex | summer | Recovered | Recovered | Recovered
+
+demo_blair | Welcome1 | Recovered | Recovered | Recovered
+
+demo_casey | dragon | Recovered | Recovered | Recovered
+
+demo_drew | 482691 | Recovered | Not recovered | Not recovered
+
+demo_ellis | q7!Lm2#Z | Not recovered | Not recovered | Not recovered
+
+The “known scenario password” column is the author's fictional ground truth. The unrecovered values would not be known from cracking output. For trial C, the scenario assumes the wordlist and configured rules generate summer, dragon, and Welcome1, but not the other two candidates. No claim is made about the actual contents or rule coverage of an uninspected password.lst.
+
+Interpretation
+
+The example illustrates how common words and simple variations may be guessed early. Trial C finishes its limited candidate set quickly; trials A and B continue to broader searches. Default mode already includes a wordlist-with-rules phase, so the same three MD5 recoveries are consistent with both methods. These invented durations do not establish that a method or algorithm is faster on real hardware.
+
+Traditional DES-crypt and MD5-crypt are legacy password formats, not suitable choices for a new authentication system. MD5-crypt is distinct from a raw MD5 digest. “Not recovered” only means the selected trial did not find a candidate within its search; it does not prove the password is secure.
+
+Does a password cracker work on my computer?
+
+Not tested; actual success and time are unknown. The handout's separate PC-password recovery exercise was not performed. No local password hashes were extracted, no recovery media was created, and no personal account password was changed. The simulated file trials above do not establish whether any tool can recover a password on the author's computer.
+
+Password recovery attempts to discover an existing secret; a password reset replaces it. A tool that resets an account does not demonstrate recovery of the original password. Any practical extension would require an explicitly authorized disposable lab account and an environment-specific procedure. Since this report made no system changes, no restoration was needed.
+
+Problems, resolutions, and limitations
+
+Report-preparation issues and hypothetical troubleshooting
+
+Issue | Resolution / limitation
+
+No supplied passwd.des or passwd.md5 | Use a conspicuously labeled five-account scenario; do not present invented results as output from the instructor's files.
+
+Conflicting Windows instructions | Distinguish a command-line interface from operating-system support and reference Openwall's Windows builds.
+
+Typographic dashes in the handout | Use ASCII double hyphens in --wordlist and --rules. Copied en dashes may not parse as options.
+
+Potential “No password hashes loaded” error | Hypothetical: check file path, readable content, hash format, and build support. Renaming a file does not convert its hashes.
+
+Potential “No password hashes left to crack” message | Hypothetical: inspect saved recoveries with --show and separate trial state before comparing runs.
+
+File totals vary across installations | The eight-to-eleven count belongs only to this invented fixture; actual listings and generated files must be recorded in a measured lab.
+
+Handout asks to disable antivirus | No installation was needed for this simulation, so endpoint protection was left unchanged.
+
+Conclusion
+
+The scenario recovers four of five DES passwords and three of five MD5 passwords. Its teaching point is that predictable passwords and small variations are vulnerable to candidate guessing. The results cannot support hardware benchmarks, measured security claims, or a claim of hands-on completion.
+
+For a real application, use unique salts and a modern password-hashing function such as Argon2id with appropriate cost parameters, as described in the OWASP Password Storage Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Protect access to verifiers; encourage long, unique passwords and MFA. MFA can reduce account takeover risk, but does not make a stolen password hash harder to guess offline.
+
+Assignment source: supplied “Lab 5 Password Cracking.docx,” TECH3498 IT Computers Security. The procedure questions are answered above; simulated data and technical corrections are explicitly identified. A measured submission would still require the actual hash files, observed directory listings, original recovery output, and timings.
+
+TECH3498 · Lab 5 · Simulated results
