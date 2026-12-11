@@ -309,6 +309,8 @@ export async function createApp({
     "lab3-network-transport",
     "lab4-port-scanning",
     "lab5-password-cracking",
+    "lab6-steganography",
+    "camouflage",
     "threat-model",
     "architecture",
     "security-lab",
@@ -317,9 +319,10 @@ export async function createApp({
       page === "index" ? ["/", "/index.html"] : `/${page}.html`,
       (req, res) => res.sendFile(path.join(root, `${page}.html`)),
     );
-  for (const file of ["lab3-report.txt", "lab4-report.txt", "lab5-report.txt", "ddos-study.css", "ddos-analysis.py", "ddos-results.json", "ddos-requirements.txt", "ddos-volume.png", "ddos-distributions.png", "ddos-confusion.png"]) {
+  for (const file of ["lab6-report.txt", "lab6-materials.zip", "lab3-report.txt", "lab4-report.txt", "lab5-report.txt", "ddos-study.css", "ddos-analysis.py", "ddos-results.json", "ddos-requirements.txt", "ddos-volume.png", "ddos-distributions.png", "ddos-confusion.png"]) {
     app.get(`/${file}`, (req, res) => res.sendFile(path.join(root, file)));
   }
+  app.use("/lab6-assets", express.static(path.join(root, "lab6-assets"), { dotfiles: "deny" }));
   app.use("/css", express.static(path.join(root, "css"), { dotfiles: "deny" }));
   app.use("/analysis", express.static(path.join(root, "analysis"), { dotfiles: "deny" }));
   app.use("/reports", express.static(path.join(root, "reports"), { dotfiles: "deny" }));
