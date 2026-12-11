@@ -5,7 +5,7 @@
 ## Projects and lab reports
 
 - [Projects](https://you01ssef.github.io/Assignment-1/projects.html) lists the three public repositories visible on November 5, 2026, with a link to the GitHub profile for the latest list.
-- [Lab reports](https://you01ssef.github.io/Assignment-1/reports.html) links to Labs 1–5, the phishing detection report, and the DDoS study.
+- [Lab reports](https://you01ssef.github.io/Assignment-1/reports.html) links to Labs 1–6, the phishing detection report, and the DDoS study.
 - [Lab 1 Identity and Security](https://you01ssef.github.io/Assignment-1/lab1-identity-security.html) is a browser report for IP configuration, ping, traceroute, and ARP. Fields save in that browser only and can be printed or saved as a PDF. The [Markdown report outline](reports/lab1-identity-security.md) is also in this repository. Observed values are intentionally blank until a student performs the lab.
 
 ## Phishing analysis notebook
@@ -115,4 +115,13 @@ No attack traffic is generated. The movie component is omitted at the project ow
 
 [Lab 5: Password cracking](https://you01ssef.github.io/Assignment-1/lab5-password-cracking.html) answers the supplied handout with explicitly simulated file counts, fictional credentials, recovery results, timing, and troubleshooting. No password cracking or local-account recovery was performed. A printable page and downloadable `lab5-report.txt` are linked from the reports library.
 
-Nova is available on pages using the shared navigation script. It recognizes Labs 1–5, report and project navigation, phishing/DDoS studies, and password-hashing questions, with curated follow-ups and explicit uncertainty. It remains a local rules-based helper, not an LLM. No API key, paid service, or chat upload is required. Conversation context stays in memory on the current page; clearing chat resets it. Speech synthesis remains optional and browser-dependent.
+Nova is available on pages using the shared navigation script. It recognizes Labs 1–6, report and project navigation, phishing/DDoS studies, and password-hashing questions, with curated follow-ups and explicit uncertainty. It remains a local rules-based helper, not an LLM. No API key, paid service, or chat upload is required. Conversation context stays in memory on the current page; clearing chat resets it. Speech synthesis remains optional and browser-dependent.
+
+
+## Lab 6: Steganography and Easter eggs
+
+[Open Lab 6](https://you01ssef.github.io/Assignment-1/lab6-steganography.html). The report labels Camouflage, antivirus, email, Word, and Chrome observations as simulated. No email was sent and no scan or installation was performed. The separate `lab6-assets/stego_demo.py` example actually generates and extracts a benign message in an RGB PNG; it is neither Camouflage nor encrypted/password-protected. Run it with Python 3 (standard library only). The demo supports only its own PNG format.
+
+The original assignment and supplied `passwd.des` / `passwd.md5` are in `lab6-assets/`; each hash file has ten account records. They are unrelated supporting course inputs, not the source of the earlier five-account Lab 5 simulation. No password cracking was performed. Download `lab6-materials.zip` for the report, demo, and supplied files.
+
+Nova now recognizes Lab 6, steganography, Camouflage, Word rand/lorem commands, antivirus detection limits, and Easter eggs. It remains a local curated helper, not a generative model.

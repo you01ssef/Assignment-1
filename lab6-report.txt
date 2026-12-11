@@ -1,0 +1,137 @@
+LAB 6: STEGANOGRAPHY AND EASTER EGGS
+
+TECH3498 · LAB 6 · YOUSSEF REZKALLA
+
+Hidden messages& Easter eggs.
+
+Steganography, file transfers, detection limits, and hidden software features.SIMULATED LAB REPORT · December 10, 2026
+Evidence disclosure: Prepared with AI assistance. Camouflage installation, password prompts, antivirus scans, email delivery, Word commands, and Chrome gameplay below are simulated, not performed. A separate Python PNG example was actually generated and its message recovery verified. It is not Camouflage output and has no password or encryption. No email was sent, endpoint protection changed, or Kean server accessed.
+BackgroundLab 6.1Working exampleLab 6.2IssuesFilesDownload reportPrint / save PDF
+
+
+
+
+Purpose and background
+
+Steganography conceals the presence of a message inside a carrier, such as an image. Cryptography protects a message's meaning by transforming it with a cryptographic algorithm. They can be combined: hidden information may also be encrypted. Hiding alone does not establish confidentiality, and a password prompt does not establish which encryption, if any, a tool uses.
+
+An Easter egg is a hidden response or feature triggered by an unusual action. The assignment calls Word's sample-text commands Easter eggs, although Microsoft documents them as normal text-generation features. A secret game or credit screen is not the same mechanism as hiding a file inside an image.
+
+
+
+
+Lab 6.1 · Simulated steganography procedure
+
+Scenario: an authorized Windows classroom machine with a compatible Camouflage-style tool. No installation or tool compatibility was verified. The source file contains the handout's exact sentence:
+
+Guess what, there is some secret hiding in the picture!
+
+Save the sentence as message.txt, select a cover image, and choose the tool's hide/embed operation.
+
+In this simulated workflow, enter the handout's classroom password abc123 twice, then save a new image. This deliberately weak example is not a real credential or a recommendation.
+
+Publish an image page, download the image unchanged, and record any browser or endpoint alert. Perform a separate manual antivirus scan.
+
+Use the matching extraction tool, enter the password, choose message.txt, and compare the recovered text with the source.
+
+For the hypothetical email test, attach the image as an original file, send it to a second account, and observe attachment-opening and extraction behavior. This delivery was simulated.
+Authored scenario outcomes — no actual antivirus or email measurements
+
+ | Required observation | Simulated result | What it means
+
+
+ | Image appearance after embedding | Image opens and appears unchanged. | Visual inspection cannot prove the absence of hidden bytes.
+
+
+ | Warning during web download | No warning appears in the scenario. | Not a measurement of this user's browser or antivirus.
+
+
+ | Manual antivirus scan | Scenario reports no threats found. | No real scan ran; absence of an alert would not prove absence of a payload.
+
+
+ | Extraction password prompt | Entering abc123 displays message.txt in the simulated tool. | Tool behavior is hypothetical; the downloadable Python image uses no password.
+
+
+ | Recovered file | The sentence matches the original message. | Simulated Camouflage outcome; separate measured PNG recovery is described below.
+
+
+ | Opening the emailed attachment | The image opens without an email warning in the scenario. | No email was sent or gateway tested. Real results depend on provider, policies, and file handling.
+
+
+The payload here is harmless text. Hidden content is not automatically malware, and antivirus is not a guarantee of detecting steganography. Email image conversion, resizing, and lossy recompression can destroy some embedded messages. Compare file checksums before and after transfer when exact preservation matters.
+
+Website adaptation
+
+Open the demonstration image page. This project uses its existing GitHub Pages site instead of the handout's legacy obi2 host. No SSH upload or 0755 permission change is claimed. The page uses valid <img> markup, quoted attributes, and a direct PNG download.
+
+
+
+
+A working PNG example
+
+Actually performed: a standard-library Python script generated an original 400 × 300 RGB landscape and embedded the 55-byte message in the least significant bits of its pixel channels. It recovered the exact source bytes, rejected the clean cover as lacking a payload, and verified that each modified channel differs by at most one. These checks concern the custom example only.
+
+Original cover · Image with hidden message · Source message · Python source
+
+python3 stego_demo.py
+python3 stego_demo.py hidden-message.png
+
+Run these from the downloaded files' folder. The first command regenerates the example and checks recovery. The second prints the hidden sentence. The decoder accepts only this demonstration's PNG format. There is no password, encryption, Camouflage compatibility, malware scan, or claim of resistance to steganalysis. Download the original PNG rather than a screenshot or converted image.
+
+
+
+
+Lab 6.2 · Word and an additional Easter egg
+
+Simulated Word observations: these commands were not executed in Microsoft Word. Enter each on a fresh paragraph and press Enter, with sample-text expansion enabled. Behavior may vary by platform and version. Microsoft's sample-text documentation supports the rand/lorem behavior and AutoCorrect setting.Expected classroom behavior, not captured Word output
+
+ | Input | Simulated observation
+
+ | a = rand() | Remains literal text; this is not the standalone command syntax.
+
+ | =rand() | Expands into localized sample paragraphs.
+
+ | =rand(10,10) | Generates 10 paragraphs with the second parameter set to 10. Microsoft describes that parameter as lines; visible wrapping depends on formatting.
+
+ | =lorem(3) | Uses N = 3 and generates three paragraphs of pseudo-Latin sample text. Do not type the literal N or the handout's trailing comma.
+
+If nothing expands, check the exact standalone syntax and Word's “Replace text as you type” setting. Word for Mac or the web may differ from the cited Windows instructions.
+
+Additional example: Chrome's dinosaur game
+
+Google's account of the dinosaur game identifies it as an Easter egg and documents chrome://dino. Proposed verification: open that internal address in Chrome and press Space to start. Simulated result: a running dinosaur game appears; Space makes it jump over obstacles. This was researched but not run on the user's computer; no score or screenshot is claimed. Managed browsers may disable the game.
+
+
+
+
+Problems, resolutions, and conclusion
+
+Legacy tool and host: compatibility was not assumed. Camouflage-specific steps are simulated, and the existing GitHub Pages destination replaces obi2.
+
+Different image formats: the working example uses lossless PNG; it is not the handout's suggested JPEG or a Camouflage container.
+
+Missing observed scan and mail evidence: scenario entries are explicitly labeled. No fabricated scanner logs, email receipts, screenshots, or software versions are included.
+
+Word syntax: use the exact standalone commands and a numeric N; source-backed behavior remains distinct from actual execution.
+
+Supplied password files: each has 10 colon-separated account records. They are retained as separate course materials, not embedded in the image or used to produce Lab 6 results. No passwords were cracked.
+
+Restoration: only project files were created; no antivirus, account, or operating-system settings were changed.
+
+The exercise shows why a normal-looking image can carry information and why “no alert” cannot establish that no message exists. The actual PNG example demonstrates embedding and exact recovery. The simulated transfer and software exercises illustrate expected observations but do not establish hands-on completion or certify any system's security.
+
+
+
+
+Source materials and downloads
+
+Original Lab 6 assignment · Supplied passwd.des · Supplied passwd.md5 · File checksums · Complete Lab 6 materials ZIP
+
+The password files are instructor-provided coursework inputs supplied with this request. The earlier Lab 5 report remains a five-account simulation prepared before these files were supplied; its invented results do not describe these ten-record files.
+
+Assignment source: “Lab 6 Steganograph.docx,” TECH3498 IT Computers Security. All required observation questions are addressed above, with the evidence status stated for each part.
+
+
+REFERENCES
+https://support.microsoft.com/en-au/word/how-to-insert-sample-text-in-microsoft-office-word
+https://blog.google/products-and-platforms/products/chrome/chrome-dino/
