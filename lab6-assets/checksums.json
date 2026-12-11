@@ -1,0 +1,12 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "Lab 6 Steganograph.docx": "3c03dacd7a5f89a59180ded622afd560bc306dd1263482cca0a50a052513859a",
+    "cover.png": "1c8ab214fad9182dd001e5288e3bbcb206c824ae886372fcb9e67bf3b4e22db2",
+    "hidden-message.png": "2cbeccb6714444af2fb8e1a5460f8f42c38644a258b61c05890eeaff1f519aa9",
+    "message.txt": "1745027d4321b99ef7038eed3e146fe3e8accab1a06ae656acc58ea35d2bc3ab",
+    "passwd.des": "80aec95cb43b9e6c5d3b4c791ca8a74abdccafd54c7e1df45993efa6ab73c6b1",
+    "passwd.md5": "ad0ce88cdc6fca7a7f0fe9bbee49d108164c865ee28647542be34cb40972cf42",
+    "stego_demo.py": "195093ee95df9ff856120248646dd088d7f3459ab4baac31ea78ab263b5c858a"
+  }
+}
