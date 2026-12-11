@@ -1,5 +1,76 @@
 import { mathAnswer } from "./math.js";
 const knowledge = [
+{
+  "id": "lab6",
+  "keywords": [
+    "lab 6",
+    "steganography",
+    "steganogrphy",
+    "steg",
+    "camouflage",
+    "hidden message",
+    "hide a file",
+    "hide information"
+  ],
+  "text": "Lab 6 covers steganography and Easter eggs. Camouflage, antivirus, email, Word, and Chrome observations are clearly simulated. A separate custom PNG example really embeds and recovers the classroom message; it is not Camouflage and has no encryption or password.",
+  "detail": "The simulated scenario reports no download, scan, or email warnings and successful extraction using the classroom example abc123. These are invented outcomes, not actual scans or deliveries. The custom Python PNG demo was verified separately: exact message recovery, clean-cover rejection, and channel changes of at most one. The report links the original assignment, supplied hash files, image, decoder, and ZIP.",
+  "page": "lab6-steganography.html"
+},
+{
+  "id": "stego-detection",
+  "keywords": [
+    "antivirus",
+    "anti virus",
+    "no warning",
+    "no alert",
+    "detect steganography",
+    "scan the image",
+    "email attachment"
+  ],
+  "text": "Lab 6\u2019s antivirus and email results are simulated. No real scan or email delivery was performed. No warning would not prove that an image contains no hidden data; harmless embedded text is not automatically malware.",
+  "detail": "The example image contains only the classroom message. Save the original PNG for extraction; resizing or recompression can destroy this demo\u2019s embedded bits. I cannot scan a file or inspect your endpoint protection.",
+  "page": "lab6-steganography.html"
+},
+{
+  "id": "stego-password",
+  "keywords": [
+    "steganography password",
+    "camouflage password",
+    "abc123"
+  ],
+  "text": "abc123 is the handout\u2019s weak classroom password for the simulated Camouflage workflow. The actual downloadable Python PNG example has no password or encryption; abc123 does not unlock it.",
+  "detail": "Hiding a message is different from encrypting it. The report does not claim an encryption algorithm for Camouflage. Use the included Python decoder for the custom image.",
+  "page": "lab6-steganography.html"
+},
+{
+  "id": "easter-eggs",
+  "keywords": [
+    "easter egg",
+    "easter eggs",
+    "east egg",
+    "east eggs",
+    "rand",
+    "lorem",
+    "word commands",
+    "dinosaur",
+    "chrome dino"
+  ],
+  "text": "Lab 6 discusses Word\u2019s documented sample-text commands: =rand() produces sample text, =rand(10,10) requests 10 paragraphs with the second parameter set to 10, and =lorem(3) requests three pseudo-Latin paragraphs. The report also researches Chrome\u2019s dinosaur Easter egg. These software observations are simulated.",
+  "detail": "Type each Word command alone on a paragraph and press Enter; a = rand() is not the standalone syntax. Check Replace text as you type if expansion is disabled. Chrome\u2019s documented chrome://dino page starts the game with Space, but gameplay was not tested here. The report links Microsoft and Google sources.",
+  "page": "lab6-steganography.html"
+},
+{
+  "id": "stego-crypto",
+  "keywords": [
+    "steganography vs encryption",
+    "steganography and encryption",
+    "steganography vs cryptography",
+    "steganography and cryptography"
+  ],
+  "text": "Steganography hides the presence of information; encryption protects its meaning. They can be combined, but hiding alone does not guarantee confidentiality. Lab 6\u2019s custom PNG demo hides plaintext and has no encryption.",
+  "detail": "An image can look normal while carrying a message. The custom demo uses pixel least significant bits and an openly documented decoder. It is educational and makes no claim of resisting analysis.",
+  "page": "lab6-steganography.html"
+},
   {
     "id": "lab1",
     "keywords": [
@@ -86,8 +157,8 @@ const knowledge = [
       "assignments",
       "lab reports"
     ],
-    "text": "The Lab reports library links to Labs 1–5, the phishing detection study, and the DoS/DDoS study. Lab 1 has fields for actual measurements; Labs 2–5 include clearly labeled simulated observations. Ask for a lab number to open its report.",
-    "detail": "Choose Lab 5 for password cracking, Lab 4 for port scanning, Lab 3 for transport protocols, Lab 2 for name resolution, or Lab 1 for network basics. The research studies are listed separately.",
+    "text": "The Lab reports library links to Labs 1–6, the phishing detection study, and the DoS/DDoS study. Lab 1 has fields for actual measurements; Labs 2–6 include clearly labeled simulated observations. Ask for a lab number to open its report.",
+    "detail": "Choose Lab 6 for steganography and Easter eggs, Lab 5 for password cracking, Lab 4 for port scanning, Lab 3 for transport protocols, Lab 2 for name resolution, or Lab 1 for network basics. The research studies are listed separately.",
     "page": "reports.html"
   },
   {
@@ -413,8 +484,8 @@ const knowledge = [
 ];
 const normalize = (text) => text.toLowerCase().normalize("NFKC")
   .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim()
-  .replace(/\blab\s*0?([1-5])\b/g, "lab $1")
-  .replace(/\blab (one|two|three|four|five)\b/g, (_, n) => `lab ${["one","two","three","four","five"].indexOf(n)+1}`)
+  .replace(/\blab\s*0?([1-6])\b/g, "lab $1")
+  .replace(/\blab (one|two|three|four|five|six)\b/g, (_, n) => `lab ${["one","two","three","four","five","six"].indexOf(n)+1}`)
   .replace(/\bauthentification\b/g, "authentication");
 const byId = (id) => knowledge.find((item) => item.id === id);
 const followups = {
@@ -431,26 +502,36 @@ export function answerQuestion(question, previousTopic = null) {
   const math = mathAnswer(input);
   if (math) return math;
   if (/^(who are you|whats your name|what is your name|your name|what can you do|help|nova)$/.test(normalized))
-    return {text: "I’m Nova, the portfolio guide. I can find Labs 1–5, explain the site’s security, answer questions about Youssef, and calculate arithmetic. I use local rules and curated answers, not a generative AI service. Try ‘Lab 5’, ‘phishing study’, or ‘15% of 240’."};
+    return {text: "I’m Nova, the portfolio guide. I can find Labs 1–6, explain the site’s security, answer questions about Youssef, and calculate arithmetic. I use local rules and curated answers, not a generative AI service. Try ‘Lab 6’, ‘phishing study’, or ‘15% of 240’."};
   if (/^(hi|hello|hey|good morning|good evening)$/.test(normalized))
-    return {text: "Hello! I’m Nova. Ask for Lab 5, browse the lab reports, explore Youssef’s projects, or try a calculation."};
+    return {text: "Hello! I’m Nova. Ask for Lab 6, browse the lab reports, explore Youssef’s projects, or try a calculation."};
   if (/^(thanks|thank you|thank you so much|great|cool)$/.test(normalized))
     return {text: "You’re welcome! Ask about another lab, project, or security concept."};
   const topic = byId(previousTopic);
   if (/^(tell me more|more|explain more|how does it work|why|give me an example|what were the results|show results|are (these|those|the results|they) real|is (it|this|that) real|where can i read (it|more)|open it|show me)$/.test(normalized)) {
     if (topic) return {...topic, text: topic.detail || followups[topic.id] || `The ${topic.id} topic is covered on the linked page. I don’t have additional verified details beyond my previous answer.`};
-    return {text: "Which topic do you mean? Try ‘Lab 5’, ‘encryption’, or ‘phishing study’."};
+    return {text: "Which topic do you mean? Try ‘Lab 6’, ‘encryption’, or ‘phishing study’."};
   }
-  const labNumbers = [...normalized.matchAll(/\blab ([1-5])\b/g)].map(m => m[1]);
+  const labNumbers = [...normalized.matchAll(/\blab ([1-6])\b/g)].map(m => m[1]);
   if (new Set(labNumbers).size > 1) return {...byId('reports'),text: "You mentioned more than one lab. Open the reports library below, or ask for one lab number at a time."};
   if (labNumbers.length) {
     const lab = byId(`lab${labNumbers[0]}`);
+    if (lab.id === 'lab6') {
+      if (/\b(password|abc123)\b/.test(normalized)) return byId('stego-password');
+      if (/\b(antivirus|warning|scan|email)\b/.test(normalized)) return byId('stego-detection');
+      if (/\b(rand|lorem|word|easter|dinosaur)\b/.test(normalized)) return byId('easter-eggs');
+    }
     return /\b(results|real|simulated|times|counts|files)\b/.test(normalized) ? {...lab,text: lab.detail} : lab;
   }
-  if (/\blab \d+\b/.test(normalized)) return {...byId('reports'),text: "I have reports for Labs 1–5. I can’t verify a report for that lab number. The library also lists the separate Assignment 7 DoS/DDoS study."};
+  if (/\blab \d+\b/.test(normalized)) return {...byId('reports'),text: "I have reports for Labs 1–6. I can’t verify a report for that lab number. The library also lists the separate Assignment 7 DoS/DDoS study."};
   if (normalized.includes("authentication") && /authori[sz]ation/.test(normalized))
     return {id:"authorization",page:"architecture.html",text:"Authentication verifies who you are; authorization checks what you can do. The optional backend enforces both with password login and note ownership checks. The live browser notebook demonstrates unlocking only."};
   if (/\b(security lab|encrypted notebook|open the lab)\b/.test(normalized)) return byId('notes');
+  if (topic && ['lab6','stego-detection','stego-password','easter-eggs','stego-crypto'].includes(topic.id)) {
+    if (/^(what (is|was) (the )?password|password)$/.test(normalized)) return byId('stego-password');
+    if (/^(how (do i|to) (extract|decode)( it| the message)?|extract it|decode it)$/.test(normalized))
+      return {...byId('lab6'),text: 'Download hidden-message.png and stego_demo.py from the report. Run python3 stego_demo.py hidden-message.png in their folder. This custom PNG has no password or encryption and is not a Camouflage file.'};
+  }
   const ranked = knowledge.map(item => {
     const matches = item.keywords.map(normalize).filter(k => ` ${normalized} `.includes(` ${k} `));
     // Prefer the most specific phrase; duplicate synonyms must not inflate a match.
@@ -463,7 +544,7 @@ export function answerQuestion(question, previousTopic = null) {
 if (typeof document !== "undefined") {
   if (!document.getElementById("chat-launcher")) {
     const template = document.createElement("template");
-    template.innerHTML = "    <button\n      class=\"chat-launcher\"\n      id=\"chat-launcher\"\n      aria-expanded=\"false\"\n      aria-controls=\"chat-window\"\n    >\n      <span aria-hidden=\"true\">✳</span> Ask Nova\n    </button>\n    <section\n      id=\"chat-window\"\n      class=\"chat-window\"\n      aria-label=\"Nova · Portfolio helper\"\n      hidden\n    >\n      <div class=\"chat-header\">\n        <div>\n          <strong>Nova · Portfolio helper</strong\n          ><small>Labs 1–5 · Website guide · Math</small>\n        </div>\n        <button id=\"chat-reset\" aria-label=\"Clear conversation\">↺</button\n        ><button id=\"chat-close\" aria-label=\"Close assistant\">×</button>\n      </div>\n      <div class=\"chat-suggestions\">\n        <button data-question=\"Lab 5\">Lab 5</button\n        ><button data-question=\"Show lab reports\">\n          All labs</button\n        ><button data-question=\"15% of 240\">Try math</button>\n      </div>\n      <div\n        id=\"chat-messages\"\n        class=\"chat-messages\"\n        role=\"log\"\n        aria-live=\"polite\"\n        aria-relevant=\"additions\"\n      ></div>\n      <form id=\"chat-form\" class=\"chat-form\">\n        <label class=\"sr-only\" for=\"chat-input\">Your question</label\n        ><input\n          id=\"chat-input\"\n          maxlength=\"400\"\n          placeholder=\"Ask about the site or try 12 × 8…\"\n          autocomplete=\"off\"\n          required\n        /><button aria-label=\"Send question\">↑</button>\n      </form>\n      <p class=\"chat-footnote\">\n        Local helper, not generative AI. Voice availability depends on your browser.\n      </p>\n    </section>\n";
+    template.innerHTML = "    <button\n      class=\"chat-launcher\"\n      id=\"chat-launcher\"\n      aria-expanded=\"false\"\n      aria-controls=\"chat-window\"\n    >\n      <span aria-hidden=\"true\">✳</span> Ask Nova\n    </button>\n    <section\n      id=\"chat-window\"\n      class=\"chat-window\"\n      aria-label=\"Nova · Portfolio helper\"\n      hidden\n    >\n      <div class=\"chat-header\">\n        <div>\n          <strong>Nova · Portfolio helper</strong\n          ><small>Labs 1–6 · Website guide · Math</small>\n        </div>\n        <button id=\"chat-reset\" aria-label=\"Clear conversation\">↺</button\n        ><button id=\"chat-close\" aria-label=\"Close assistant\">×</button>\n      </div>\n      <div class=\"chat-suggestions\">\n        <button data-question=\"Lab 5\">Lab 5</button\n        ><button data-question=\"Show lab reports\">\n          All labs</button\n        ><button data-question=\"15% of 240\">Try math</button>\n      </div>\n      <div\n        id=\"chat-messages\"\n        class=\"chat-messages\"\n        role=\"log\"\n        aria-live=\"polite\"\n        aria-relevant=\"additions\"\n      ></div>\n      <form id=\"chat-form\" class=\"chat-form\">\n        <label class=\"sr-only\" for=\"chat-input\">Your question</label\n        ><input\n          id=\"chat-input\"\n          maxlength=\"400\"\n          placeholder=\"Ask about the site or try 12 × 8…\"\n          autocomplete=\"off\"\n          required\n        /><button aria-label=\"Send question\">↑</button>\n      </form>\n      <p class=\"chat-footnote\">\n        Local helper, not generative AI. Voice availability depends on your browser.\n      </p>\n    </section>\n";
     document.body.append(template.content.cloneNode(true));
   }
   const $ = (id) => document.getElementById(id);
@@ -474,7 +555,7 @@ if (typeof document !== "undefined") {
   windowEl.setAttribute("role", "region");
   const suggestions = document.querySelector(".chat-suggestions");
   suggestions.replaceChildren();
-  for (const [question, label] of [["Lab 5", "Lab 5"], ["Show lab reports", "All labs"], ["What are Youssef’s projects?", "Projects"], ["15% of 240", "Try math"]]) {
+  for (const [question, label] of [["Lab 6", "Lab 6"], ["Show lab reports", "All labs"], ["What are Youssef’s projects?", "Projects"], ["15% of 240", "Try math"]]) {
     const button = document.createElement("button");
     button.type = "button"; button.dataset.question = question; button.textContent = label;
     suggestions.append(button);
@@ -514,7 +595,7 @@ if (typeof document !== "undefined") {
     previousTopic = null;
     messages.replaceChildren();
     addMessage(
-      "Hi, I’m Nova ✳ Ask for Labs 1–5, explore Youssef’s projects, or try “15% of 240”. After a topic, ask “tell me more”. My answers use local rules and curated site content, not generative AI. Chats stay on this page; optional browser voices may use an online service.",
+      "Hi, I’m Nova ✳ Ask for Labs 1–6, explore Youssef’s projects, or try “15% of 240”. After a topic, ask “tell me more”. My answers use local rules and curated site content, not generative AI. Chats stay on this page; optional browser voices may use an online service.",
     );
   }
   function open(value) {

@@ -221,6 +221,12 @@ test("public files have security headers; private server files cannot be downloa
       "/lab4-port-scanning.html",
       "/lab5-password-cracking.html",
       "/lab5-report.txt",
+      "/lab6-steganography.html",
+      "/lab6-report.txt",
+      "/camouflage.html",
+      "/lab6-assets/hidden-message.png",
+      "/lab6-assets/stego_demo.py",
+      "/lab6-materials.zip",
     ]) {
       const res = await fetch(f.url + resource);
       assert.equal(res.status, 200);
