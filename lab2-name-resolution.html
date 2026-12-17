@@ -1,6 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 2: Name Resolution · Youssef</title><style>body{background:#f8f6f1;color:#172e43;font:17px/1.65 system-ui,sans-serif;margin:0}main{max-width:850px;margin:auto;padding:36px 22px}a{color:#087c80}h1{line-height:1.2}h2{font-size:1.25rem;margin-top:32px}section{border-top:1px solid #d7dedc;margin-top:24px}pre{background:#edf0ed;padding:16px;overflow:auto;border-radius:6px}.note{border-left:4px solid #087c80;padding:12px 16px;background:#edf3ef}footer{margin-top:36px}</style></head>
-<body><main><nav><a href="index.html">Home</a> · <a href="reports.html">Lab reports</a></nav><p>NETWORK CONFIGURATION AND CONNECTIVITY</p><h1>Lab 2.1: Name Resolution</h1><p>Lab A: localhost</p><p class="note"><strong>Simulated example:</strong> These system details and results are sample values. The tests were not performed.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 2: Name Resolution · Youssef</title><style>body{background:#f8f6f1;color:#172e43;font:17px/1.65 system-ui,sans-serif;margin:0}main{max-width:850px;margin:auto;padding:36px 22px}a{color:#087c80}h1{line-height:1.2}h2{font-size:1.25rem;margin-top:32px}section{border-top:1px solid #d7dedc;margin-top:24px}pre{background:#edf0ed;padding:16px;overflow:auto;border-radius:6px}.note{border-left:4px solid #087c80;padding:12px 16px;background:#edf3ef}footer{margin-top:36px}</style><link rel="stylesheet" href="css/chatbot.css"><script defer src="css/js/main.js"></script><link rel="stylesheet" href="observatory.css"></head>
+<body class="archive"><a class="skip-link" href="#main-content">Skip to content</a><header class="mast">
+  <div class="bound top">
+    <a class="identity" href="index.html" aria-label="Youssef Rezkalla home"><svg width="37" height="40" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 2 37 12V31L20 41 3 31V12Z"/><path d="m3 12 17 10 17-10M20 22v19m-9-25v10l9 5.5m0-20L28 16"/></svg>Youssef Rezkalla</a>
+    <button class="mobile-toggle" aria-controls="navigation" aria-expanded="false">Menu <span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="index.html#results">Results</a><a href="index.html#research">Research</a><a href="index.html#assignments">Assignments</a><a href="reports.html">Lab reports</a>
+    <a class="mobile-lab" href="security-lab.html">Security lab ↗</a></nav>
+    <a href="security-lab.html" class="lab-link">Security lab <span aria-hidden="true">↗</span></a>
+  </div>
+</header><main id="main-content" class="resolution"><p>NETWORK CONFIGURATION AND CONNECTIVITY</p><h1>Lab 2.1: Name Resolution</h1><p>Lab A: localhost</p><p class="note"><strong>Simulated example:</strong> These system details and results are sample values. The tests were not performed.</p>
 <section><h2>1. System information</h2><p>Windows 11 Pro, version 24H2. Computer name: LAB-PC. Account: local administrator.</p></section>
 <section><h2>2. Open the command prompt</h2><p>On Windows, open Start and type <code>cmd</code>. On macOS, open Applications → Utilities → Terminal.</p></section>
 <section><h2>3. Network settings and loopback</h2><p>Use <code>ipconfig /all</code> on Windows or <code>ifconfig -a</code> on macOS.</p><pre>Sample network settings

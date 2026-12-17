@@ -11,29 +11,19 @@
     <link rel="stylesheet" href="css/style.css" />
     <script src="css/js/main.js" defer></script>
     <script type="module" src="css/js/chatbot.js"></script>
-  </head>
-  <body>
+  <link rel="stylesheet" href="observatory.css"></head>
+  <body class="archive">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <div class="nav-container">
-        <a class="brand" href="index.html" aria-label="Youssef home"
-          ><span class="monogram">y.</span
-          ><span
-            >Youssef<span class="brand-sub"
-              >IT STUDENT &amp; BUILDER</span
-            ></span
-          ></a
-        ><button
-          class="mobile-toggle"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="navigation"
-        >
-          Menu ☰
-        </button>
-        <nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="tech-interests.html">Technology</a><a href="cybersecurity.html">Cybersecurity</a><a href="projects.html">Projects</a><a href="reports.html">Lab reports</a><a href="security-lab.html" class="nav-lab">Security lab</a></nav>
-      </div>
-    </header>
+    <header class="mast">
+  <div class="bound top">
+    <a class="identity" href="index.html" aria-label="Youssef Rezkalla home"><svg width="37" height="40" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 2 37 12V31L20 41 3 31V12Z"/><path d="m3 12 17 10 17-10M20 22v19m-9-25v10l9 5.5m0-20L28 16"/></svg>Youssef Rezkalla</a>
+    <button class="mobile-toggle" aria-controls="navigation" aria-expanded="false">Menu <span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="index.html#results">Results</a><a href="index.html#research">Research</a><a href="index.html#assignments">Assignments</a><a href="reports.html">Lab reports</a>
+    <a class="mobile-lab" href="security-lab.html">Security lab ↗</a></nav>
+    <a href="security-lab.html" class="lab-link">Security lab <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
     <main id="main-content"><div class="page-header"><div class="eyebrow">THINK LIKE A DEFENDER</div><h1 class="page-title">Small demo.<br><em>Real questions.</em></h1><p class="page-subtitle">A simple STRIDE review of the live browser notebook.</p></div><section class="threat-grid"><article class="panel"><h2>Spoofing</h2><p>An attacker guesses a notebook passphrase. PBKDF2 slows guessing, but there is no server login or enforced rate limit.</p></article><article class="panel"><h2>Tampering</h2><p>AES-GCM detects changes to encrypted notes. Someone with browser access can still delete or replace stored data.</p></article><article class="panel"><h2>Repudiation</h2><p>The live demo has no audit trail. Git history tracks website changes, not notebook actions.</p></article><article class="panel"><h2>Information disclosure</h2><p>Notes are encrypted at rest. XSS, malicious extensions, or a compromised page can read notes while unlocked. Text-only rendering reduces injection risk.</p></article><article class="panel"><h2>Denial of service</h2><p>Limits of 50 notes, 1,000 characters per note, and capped chat history reduce browser load. Storage can still be cleared or exhausted.</p></article><article class="panel"><h2>Elevation of privilege</h2><p>Browser UI checks are not a security boundary. Real multi-user authorization requires the optional server backend.</p></article></section><div class="notice">The repository also contains the original Express/SQLite backend with server-side access checks. The live GitHub Pages notebook is a separate browser demonstration.</div></main>
     <footer>
       <div class="footer-container">
